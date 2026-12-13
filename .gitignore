@@ -1,0 +1,11 @@
+# LTspice generated files
+*.raw
+*.log
+*.op.raw
+*.net
+*.bak
+*.tmp
+# OS/editor files
+.DS_Store
+Thumbs.db
+__pycache__/

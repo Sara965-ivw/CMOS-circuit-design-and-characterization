@@ -1,0 +1,104 @@
+* Six-input complementary CMOS logic: Y = E*(A*B+C*not(D)+F)
+* 16 transistors; reconstructed from Boolean function, not an original export.
+VDD vdd 0 2.5
+* Binary counter stimulus, one vector per 20ns; 64 combinations.
+VA a 0 PULSE(0 2.5 20n 100p 100p 19.9n 40n)
+VB b 0 PULSE(0 2.5 40n 100p 100p 39.9n 80n)
+VC c 0 PULSE(0 2.5 80n 100p 100p 79.9n 160n)
+VD d 0 PULSE(0 2.5 160n 100p 100p 159.9n 320n)
+VE e 0 PULSE(0 2.5 320n 100p 100p 319.9n 640n)
+VF f 0 PULSE(0 2.5 640n 100p 100p 639.9n 1280n)
+* Input inverter: D_bar
+M15 d_bar d vdd vdd PM W=2u L=1u
+M16 d_bar d 0 0 NM W=1u L=1u
+* Pull-up network: E in parallel with (A||B)-(C||D_bar)-F
+M1 p1 a vdd vdd PM W=2u L=1u
+M2 p1 b vdd vdd PM W=2u L=1u
+M3 p2 c p1 vdd PM W=2u L=1u
+M4 p2 d_bar p1 vdd PM W=2u L=1u
+M5 y_bar f p2 vdd PM W=2u L=1u
+M6 y_bar e vdd vdd PM W=2u L=1u
+* Pull-down network: E in series with (A-B)||(C-D_bar)||F
+M7 y_bar e n0 0 NM W=1u L=1u
+M8 n0 a n1 0 NM W=1u L=1u
+M9 n1 b 0 0 NM W=1u L=1u
+M10 n0 c n2 0 NM W=1u L=1u
+M11 n2 d_bar 0 0 NM W=1u L=1u
+M12 n0 f 0 0 NM W=1u L=1u
+* Output inverter
+M13 y y_bar vdd vdd PM W=2u L=1u
+M14 y y_bar 0 0 NM W=1u L=1u
+* Added explicit loads for this reconstructed testbench.
+CD d_bar 0 2f
+CB y_bar 0 5f
+CY y 0 10f
+* Illustrative Level-1 models; original model cards were not supplied.
+.model NM NMOS (LEVEL=1 VTO=0.5 KP=120u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.5 KP=60u LAMBDA=0.02)
+.tran 0 1280n 0 10p
+.meas TRAN Pavg AVG (-V(vdd)*I(VDD)) FROM=0 TO=1280n
+.meas TRAN y_00 FIND V(y) AT=10n
+.meas TRAN y_01 FIND V(y) AT=30n
+.meas TRAN y_02 FIND V(y) AT=50n
+.meas TRAN y_03 FIND V(y) AT=70n
+.meas TRAN y_04 FIND V(y) AT=90n
+.meas TRAN y_05 FIND V(y) AT=110n
+.meas TRAN y_06 FIND V(y) AT=130n
+.meas TRAN y_07 FIND V(y) AT=150n
+.meas TRAN y_08 FIND V(y) AT=170n
+.meas TRAN y_09 FIND V(y) AT=190n
+.meas TRAN y_10 FIND V(y) AT=210n
+.meas TRAN y_11 FIND V(y) AT=230n
+.meas TRAN y_12 FIND V(y) AT=250n
+.meas TRAN y_13 FIND V(y) AT=270n
+.meas TRAN y_14 FIND V(y) AT=290n
+.meas TRAN y_15 FIND V(y) AT=310n
+.meas TRAN y_16 FIND V(y) AT=330n
+.meas TRAN y_17 FIND V(y) AT=350n
+.meas TRAN y_18 FIND V(y) AT=370n
+.meas TRAN y_19 FIND V(y) AT=390n
+.meas TRAN y_20 FIND V(y) AT=410n
+.meas TRAN y_21 FIND V(y) AT=430n
+.meas TRAN y_22 FIND V(y) AT=450n
+.meas TRAN y_23 FIND V(y) AT=470n
+.meas TRAN y_24 FIND V(y) AT=490n
+.meas TRAN y_25 FIND V(y) AT=510n
+.meas TRAN y_26 FIND V(y) AT=530n
+.meas TRAN y_27 FIND V(y) AT=550n
+.meas TRAN y_28 FIND V(y) AT=570n
+.meas TRAN y_29 FIND V(y) AT=590n
+.meas TRAN y_30 FIND V(y) AT=610n
+.meas TRAN y_31 FIND V(y) AT=630n
+.meas TRAN y_32 FIND V(y) AT=650n
+.meas TRAN y_33 FIND V(y) AT=670n
+.meas TRAN y_34 FIND V(y) AT=690n
+.meas TRAN y_35 FIND V(y) AT=710n
+.meas TRAN y_36 FIND V(y) AT=730n
+.meas TRAN y_37 FIND V(y) AT=750n
+.meas TRAN y_38 FIND V(y) AT=770n
+.meas TRAN y_39 FIND V(y) AT=790n
+.meas TRAN y_40 FIND V(y) AT=810n
+.meas TRAN y_41 FIND V(y) AT=830n
+.meas TRAN y_42 FIND V(y) AT=850n
+.meas TRAN y_43 FIND V(y) AT=870n
+.meas TRAN y_44 FIND V(y) AT=890n
+.meas TRAN y_45 FIND V(y) AT=910n
+.meas TRAN y_46 FIND V(y) AT=930n
+.meas TRAN y_47 FIND V(y) AT=950n
+.meas TRAN y_48 FIND V(y) AT=970n
+.meas TRAN y_49 FIND V(y) AT=990n
+.meas TRAN y_50 FIND V(y) AT=1010n
+.meas TRAN y_51 FIND V(y) AT=1030n
+.meas TRAN y_52 FIND V(y) AT=1050n
+.meas TRAN y_53 FIND V(y) AT=1070n
+.meas TRAN y_54 FIND V(y) AT=1090n
+.meas TRAN y_55 FIND V(y) AT=1110n
+.meas TRAN y_56 FIND V(y) AT=1130n
+.meas TRAN y_57 FIND V(y) AT=1150n
+.meas TRAN y_58 FIND V(y) AT=1170n
+.meas TRAN y_59 FIND V(y) AT=1190n
+.meas TRAN y_60 FIND V(y) AT=1210n
+.meas TRAN y_61 FIND V(y) AT=1230n
+.meas TRAN y_62 FIND V(y) AT=1250n
+.meas TRAN y_63 FIND V(y) AT=1270n
+.end

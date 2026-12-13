@@ -1,0 +1,16 @@
+* CMOS inverter -- reconstructed educational testbench
+VDD vdd 0 2.5
+VIN in 0 PULSE(0 2.5 0 100p 100p 10n 30n)
+MP out in vdd vdd PM W=2u L=1u
+MN out in 0 0 NM W=1u L=1u
+* Added explicit load; not part of the reported setup.
+CL out 0 10f
+* Illustrative Level-1 models; original model cards were not supplied.
+.model NM NMOS (LEVEL=1 VTO=0.5 KP=120u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.5 KP=60u LAMBDA=0.02)
+.tran 0 65n 0 2p
+.meas TRAN tPHL TRIG V(in) VAL=1.25 TD=20n RISE=1 TARG V(out) VAL=1.25 TD=20n FALL=1
+.meas TRAN tPLH TRIG V(in) VAL=1.25 FALL=1 TARG V(out) VAL=1.25 RISE=1
+.meas TRAN tPD PARAM (tPHL+tPLH)/2
+.meas TRAN Pavg AVG (-V(vdd)*I(VDD)) FROM=30n TO=60n
+.end
